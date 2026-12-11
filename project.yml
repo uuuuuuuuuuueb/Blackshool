@@ -1,0 +1,41 @@
+name: BlackSchool
+options:
+  bundleIdPrefix: com.maxim.blackschool
+  deploymentTarget:
+    iOS: "16.2"
+targets:
+  BlackSchool:
+    type: application
+    platform: iOS
+    sources:
+      - path: BlackSchool
+      - path: Shared/SchoolActivityAttributes.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maxim.blackschool.app
+        INFOPLIST_KEY_CFBundleDisplayName: BLACK SCHOOL
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "16.2"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: NO
+    dependencies:
+      - target: BlackSchoolLiveActivity
+        embed: true
+  BlackSchoolLiveActivity:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BlackSchoolLiveActivity
+      - path: Shared/SchoolActivityAttributes.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maxim.blackschool.app.liveactivity
+        INFOPLIST_KEY_CFBundleDisplayName: BlackSchool Live Activity
+        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        INFOPLIST_KEY_NSExtension_NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).LiveActivityBundle"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.2"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CODE_SIGNING_ALLOWED: NO
